@@ -1,0 +1,7 @@
+/target/
+/.devsignal/
+.env
+.env.*
+!.env.example
+*.pem
+*.key

@@ -1,0 +1,13 @@
+[package]
+name = "devsignal-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "devsignal"
+path = "src/main.rs"
+
+[lints]
+workspace = true

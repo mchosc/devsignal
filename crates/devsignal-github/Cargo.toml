@@ -1,0 +1,9 @@
+[package]
+name = "devsignal-github"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true

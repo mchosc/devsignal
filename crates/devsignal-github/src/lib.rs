@@ -1,0 +1,1 @@
+//! DevSignal GitHub provider boundary.
