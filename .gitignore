@@ -1,7 +1,17 @@
+# Cargo build output and DevSignal staging/cache directories
 /target/
-/.devsignal/
+.devsignal/
+
+# Private activity selections (including local backups and editor swap files)
+activity.local.toml*
+.activity.local.toml*
+
+# Credentials and local environment; share only a placeholder example
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+
+# macOS folder metadata
+.DS_Store

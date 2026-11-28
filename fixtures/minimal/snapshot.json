@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "provider": "fixture",
+  "as_of": "2026-11-01T00:00:00Z",
+  "subject": {
+    "username": "example",
+    "display_name": "Example Developer"
+  },
+  "scope": {
+    "privacy_mode": "strict_public",
+    "selection": "explicit",
+    "demo": true
+  },
+  "projects": [],
+  "organizations": [],
+  "metrics": {
+    "selected_repositories": {
+      "status": "disabled"
+    },
+    "profile_contributions": {
+      "status": "disabled"
+    }
+  },
+  "quality": {
+    "complete": true,
+    "warnings": []
+  }
+}

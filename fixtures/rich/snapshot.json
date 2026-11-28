@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "provider": "fixture",
+  "as_of": "2026-11-01T00:00:00Z",
+  "subject": {
+    "username": "demo-devsignal",
+    "display_name": "Mira Example"
+  },
+  "scope": {
+    "privacy_mode": "strict_public",
+    "selection": "explicit",
+    "demo": true
+  },
+  "projects": [
+    {
+      "id": "fixture:repo-0",
+      "full_name": "devsignal-fixture-orbit/signal-router",
+      "canonical_url": "https://github.com/devsignal-fixture-orbit/signal-router",
+      "visibility": "public_fixture",
+      "description": "A sample event router with typed envelopes and explicit delivery policies.",
+      "primary_language": "Rust",
+      "language_bytes": {
+        "Rust": 74000,
+        "Shell": 2500
+      },
+      "stars": 34,
+      "forks": 0,
+      "pushed_at": "2026-10-30T00:00:00Z",
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    },
+    {
+      "id": "fixture:repo-1",
+      "full_name": "devsignal-fixture-orbit/quiet-cache",
+      "canonical_url": "https://github.com/devsignal-fixture-orbit/quiet-cache",
+      "visibility": "public_fixture",
+      "description": "A reference design for bounded caches and predictable eviction.",
+      "primary_language": "Rust",
+      "language_bytes": {
+        "Rust": 42000,
+        "Python": 2600
+      },
+      "stars": 19,
+      "forks": 1,
+      "pushed_at": "2026-10-16T00:00:00Z",
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    },
+    {
+      "id": "fixture:repo-2",
+      "full_name": "devsignal-fixture-orbit/trace-index",
+      "canonical_url": "https://github.com/devsignal-fixture-orbit/trace-index",
+      "visibility": "public_fixture",
+      "description": "An offline index for navigating synthetic service traces.",
+      "primary_language": "TypeScript",
+      "language_bytes": {
+        "TypeScript": 39000,
+        "CSS": 4500
+      },
+      "stars": 12,
+      "forks": 2,
+      "pushed_at": "2026-10-09T00:00:00Z",
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    },
+    {
+      "id": "fixture:repo-3",
+      "full_name": "devsignal-fixture-orbit/edge-check",
+      "canonical_url": "https://github.com/devsignal-fixture-orbit/edge-check",
+      "visibility": "public_fixture",
+      "description": "Small checks for configuration signals at service boundaries.",
+      "primary_language": "Shell",
+      "language_bytes": {
+        "Shell": 11500,
+        "Python": 5500
+      },
+      "stars": 3,
+      "forks": 3,
+      "pushed_at": "2026-09-11T00:00:00Z",
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    },
+    {
+      "id": "fixture:repo-4",
+      "full_name": "devsignal-fixture-foundry/schema-workbench",
+      "canonical_url": "https://github.com/devsignal-fixture-foundry/schema-workbench",
+      "visibility": "public_fixture",
+      "description": "A fixture-driven workspace for comparing data contracts.",
+      "primary_language": "TypeScript",
+      "language_bytes": {
+        "TypeScript": 54000,
+        "Rust": 8000,
+        "CSS": 4000
+      },
+      "stars": 28,
+      "forks": 0,
+      "pushed_at": "2026-10-28T00:00:00Z",
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    },
+    {
+      "id": "fixture:repo-5",
+      "full_name": "devsignal-fixture-foundry/runbook-kit",
+      "canonical_url": "https://github.com/devsignal-fixture-foundry/runbook-kit",
+      "visibility": "public_fixture",
+      "description": "Sample operators’ notes and repeatable incident drills.",
+      "primary_language": "Python",
+      "language_bytes": {
+        "Python": 26400,
+        "Shell": 2300
+      },
+      "stars": 11,
+      "forks": 1,
+      "pushed_at": "2026-10-19T00:00:00Z",
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    },
+    {
+      "id": "fixture:repo-6",
+      "full_name": "devsignal-fixture-foundry/release-compass",
+      "canonical_url": "https://github.com/devsignal-fixture-foundry/release-compass",
+      "visibility": "public_fixture",
+      "description": "A mock release planner with explicitly scoped milestones.",
+      "primary_language": "Go",
+      "language_bytes": {
+        "Go": 18500,
+        "Shell": 1800
+      },
+      "stars": 4,
+      "forks": 2,
+      "pushed_at": "2026-10-05T00:00:00Z",
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    },
+    {
+      "id": "fixture:repo-7",
+      "full_name": "devsignal-fixture-foundry/palette-probe",
+      "canonical_url": "https://github.com/devsignal-fixture-foundry/palette-probe",
+      "visibility": "public_fixture",
+      "description": "A library-sized sandbox for color and contrast experiments.",
+      "primary_language": "TypeScript",
+      "language_bytes": {
+        "TypeScript": 16000,
+        "CSS": 7700
+      },
+      "stars": 0,
+      "forks": 3,
+      "pushed_at": "2026-09-18T00:00:00Z",
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    },
+    {
+      "id": "fixture:repo-8",
+      "full_name": "devsignal-fixture-lab/replay-foundry",
+      "canonical_url": "https://github.com/devsignal-fixture-lab/replay-foundry",
+      "visibility": "public_fixture",
+      "description": "An experimental harness for reproducing synthetic event streams.",
+      "primary_language": "Rust",
+      "language_bytes": {
+        "Rust": 38900,
+        "Python": 6800
+      },
+      "stars": 23,
+      "forks": 0,
+      "pushed_at": "2026-10-25T00:00:00Z",
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    },
+    {
+      "id": "fixture:repo-9",
+      "full_name": "devsignal-fixture-lab/orbital-notes",
+      "canonical_url": "https://github.com/devsignal-fixture-lab/orbital-notes",
+      "visibility": "public_fixture",
+      "description": "An editorial example with no measured language composition.",
+      "primary_language": "Python",
+      "forks": 1,
+      "pushed_at": "2026-10-10T00:00:00Z",
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    },
+    {
+      "id": "fixture:repo-10",
+      "full_name": "devsignal-fixture-lab/clock-source",
+      "canonical_url": "https://github.com/devsignal-fixture-lab/clock-source",
+      "visibility": "public_fixture",
+      "description": "Small date-boundary fixtures for testing consistent UTC logic.",
+      "primary_language": "Rust",
+      "language_bytes": {
+        "Rust": 9600
+      },
+      "stars": 7,
+      "forks": 2,
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    },
+    {
+      "id": "fixture:repo-11",
+      "full_name": "devsignal-fixture-lab/empty-hangar",
+      "canonical_url": "https://github.com/devsignal-fixture-lab/empty-hangar",
+      "visibility": "public_fixture",
+      "description": "An intentionally empty repository fixture.",
+      "language_bytes": {},
+      "stars": 0,
+      "forks": 3,
+      "pushed_at": "2026-08-17T00:00:00Z",
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    }
+  ],
+  "organizations": [
+    {
+      "id": "fixture:org-0",
+      "login": "devsignal-fixture-orbit",
+      "canonical_url": "https://github.com/devsignal-fixture-orbit"
+    },
+    {
+      "id": "fixture:org-1",
+      "login": "devsignal-fixture-foundry",
+      "canonical_url": "https://github.com/devsignal-fixture-foundry"
+    },
+    {
+      "id": "fixture:org-2",
+      "login": "devsignal-fixture-lab",
+      "canonical_url": "https://github.com/devsignal-fixture-lab"
+    }
+  ],
+  "metrics": {
+    "selected_repositories": {
+      "status": "disabled"
+    },
+    "profile_contributions": {
+      "status": "disabled"
+    }
+  },
+  "quality": {
+    "complete": false,
+    "warnings": [
+      "missing_data"
+    ]
+  }
+}

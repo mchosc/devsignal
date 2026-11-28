@@ -1,0 +1,70 @@
+# Synthetic example only; these names and links are not verified projects.
+schema_version = 1
+
+[profile]
+username = "demo-devsignal"
+display_name = "Mira Example"
+headline = "Systems architecture · Reliability · Developer tooling"
+bio = "A fictional engineering portfolio that shows how DevSignal explains project scope, code composition, and provenance."
+philosophy = "Make the system understandable first. Measure only what the source can support."
+
+[organizations]
+include = ["devsignal-fixture-orbit", "devsignal-fixture-foundry", "devsignal-fixture-lab"]
+
+[projects]
+include = [
+  "devsignal-fixture-orbit/signal-router",
+  "devsignal-fixture-orbit/quiet-cache",
+  "devsignal-fixture-orbit/trace-index",
+  "devsignal-fixture-orbit/edge-check",
+  "devsignal-fixture-foundry/schema-workbench",
+  "devsignal-fixture-foundry/runbook-kit",
+  "devsignal-fixture-foundry/release-compass",
+  "devsignal-fixture-foundry/palette-probe",
+  "devsignal-fixture-lab/replay-foundry",
+  "devsignal-fixture-lab/orbital-notes",
+  "devsignal-fixture-lab/clock-source",
+  "devsignal-fixture-lab/empty-hangar"
+]
+max_displayed = 8
+
+[[projects.featured]]
+repo = "devsignal-fixture-orbit/signal-router"
+label = "Signal Router"
+role = "maintainer"
+lifecycle = "active"
+order = 10
+
+[[projects.featured]]
+repo = "devsignal-fixture-foundry/schema-workbench"
+label = "Schema Workbench"
+role = "collaborator"
+lifecycle = "maintained"
+order = 20
+
+[[projects.featured]]
+repo = "devsignal-fixture-lab/replay-foundry"
+label = "Replay Foundry"
+role = "contributor"
+lifecycle = "experiment"
+order = 30
+
+[technology]
+curated = ["Rust", "TypeScript", "Python", "PostgreSQL", "Linux"]
+max_languages = 5
+
+[metrics]
+window_days = 30
+
+[modules]
+research = true
+
+[[research.entries]]
+title = "Local-first event replay"
+summary = "Exploring reproducible debugging with bounded, synthetic streams."
+status = "exploring"
+
+[[research.entries]]
+title = "Accessible operational graphics"
+summary = "Testing how much scope a chart can communicate without relying on color."
+status = "building"

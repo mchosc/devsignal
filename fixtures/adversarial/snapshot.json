@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "provider": "fixture",
+  "as_of": "2026-11-01T00:00:00Z",
+  "subject": {
+    "username": "example",
+    "display_name": "É & \"Artifacts\" — שלום 🧪"
+  },
+  "scope": {
+    "privacy_mode": "strict_public",
+    "selection": "explicit",
+    "demo": true
+  },
+  "projects": [
+    {
+      "id": "fixture:repo-0",
+      "full_name": "example/escape-test",
+      "canonical_url": "https://github.com/example/escape-test",
+      "visibility": "public_fixture",
+      "description": "A & B <img src=\"https://example.com/pixel\"> [label](https://example.com) @source | `tag` — שלום • 🧪",
+      "primary_language": "Rust & XML",
+      "language_bytes": {
+        "Rust & XML": 12
+      },
+      "stars": 0,
+      "forks": 0,
+      "pushed_at": "2026-11-01T00:00:00Z",
+      "archived": false,
+      "is_fork": false,
+      "lifecycle": "unspecified"
+    }
+  ],
+  "organizations": [],
+  "metrics": {
+    "selected_repositories": {
+      "status": "disabled"
+    },
+    "profile_contributions": {
+      "status": "disabled"
+    }
+  },
+  "quality": {
+    "complete": true,
+    "warnings": []
+  }
+}

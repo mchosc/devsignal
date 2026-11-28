@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Snapshot",
+  "description": "A candidate fixture snapshot, not provider evidence.",
+  "type": "object",
+  "properties": {
+    "as_of": {
+      "$ref": "#/$defs/UtcTimestamp"
+    },
+    "metrics": {
+      "$ref": "#/$defs/Metrics"
+    },
+    "organizations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PublicOrganization"
+      },
+      "maxItems": 20
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PublicProject"
+      },
+      "maxItems": 100
+    },
+    "provider": {
+      "$ref": "#/$defs/SnapshotProvider"
+    },
+    "quality": {
+      "$ref": "#/$defs/DataQuality"
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "const": 1,
+      "minimum": 0
+    },
+    "scope": {
+      "$ref": "#/$defs/CollectionScope"
+    },
+    "subject": {
+      "$ref": "#/$defs/PublicIdentity"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provider",
+    "as_of",
+    "subject",
+    "scope",
+    "projects",
+    "organizations",
+    "metrics",
+    "quality"
+  ],
+  "$defs": {
+    "CollectionScope": {
+      "description": "This milestone only decodes strict-public demos; aggregate opt-in is future work.",
+      "type": "object",
+      "properties": {
+        "demo": {
+          "type": "boolean",
+          "const": true
+        },
+        "privacy_mode": {
+          "$ref": "#/$defs/PrivacyMode",
+          "const": "strict_public"
+        },
+        "selection": {
+          "$ref": "#/$defs/ProjectSelection"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "privacy_mode",
+        "selection",
+        "demo"
+      ]
+    },
+    "CompletenessReason": {
+      "type": "string",
+      "enum": [
+        "missing_data"
+      ]
+    },
+    "CountSource": {
+      "type": "string",
+      "enum": [
+        "selected_projects"
+      ]
+    },
+    "CountUnit": {
+      "type": "string",
+      "enum": [
+        "repositories"
+      ]
+    },
+    "DataQuality": {
+      "type": "object",
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WarningCode"
+          },
+          "maxItems": 20
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "complete",
+        "warnings"
+      ]
+    },
+    "HttpsUrl": {
+      "description": "An HTTPS display URL checked syntactically, without DNS or a network request.",
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "Metrics": {
+      "type": "object",
+      "properties": {
+        "profile_contributions": {
+          "$ref": "#/$defs/ProfileContributions"
+        },
+        "selected_repositories": {
+          "$ref": "#/$defs/RepositoryCountMetric"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "selected_repositories"
+      ]
+    },
+    "PrivacyMode": {
+      "type": "string",
+      "enum": [
+        "strict_public",
+        "public_profile_aggregate"
+      ]
+    },
+    "ProfileContributions": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "disabled"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ]
+        }
+      ]
+    },
+    "ProjectLifecycle": {
+      "type": "string",
+      "enum": [
+        "active",
+        "maintained",
+        "experiment",
+        "archived",
+        "unspecified"
+      ]
+    },
+    "ProjectRole": {
+      "type": "string",
+      "enum": [
+        "maintainer",
+        "contributor",
+        "founder",
+        "collaborator",
+        "other"
+      ]
+    },
+    "ProjectSelection": {
+      "type": "string",
+      "enum": [
+        "explicit",
+        "discover"
+      ]
+    },
+    "ProjectVisibility": {
+      "type": "string",
+      "enum": [
+        "public_fixture"
+      ]
+    },
+    "PublicIdentity": {
+      "type": "object",
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "username",
+        "display_name"
+      ]
+    },
+    "PublicOrganization": {
+      "type": "object",
+      "properties": {
+        "canonical_url": {
+          "$ref": "#/$defs/HttpsUrl"
+        },
+        "id": {
+          "$ref": "#/$defs/RepositoryId"
+        },
+        "login": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "login",
+        "canonical_url"
+      ]
+    },
+    "PublicProject": {
+      "type": "object",
+      "properties": {
+        "archived": {
+          "type": "boolean"
+        },
+        "canonical_url": {
+          "$ref": "#/$defs/HttpsUrl"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "forks": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 0
+        },
+        "full_name": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/RepositoryId"
+        },
+        "is_fork": {
+          "type": "boolean"
+        },
+        "language_bytes": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "integer",
+            "format": "uint64",
+            "minimum": 0
+          },
+          "maxProperties": 32
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/ProjectLifecycle"
+        },
+        "primary_language": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pushed_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UtcTimestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectRole"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stars": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 0
+        },
+        "visibility": {
+          "$ref": "#/$defs/ProjectVisibility"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "full_name",
+        "canonical_url",
+        "visibility",
+        "archived",
+        "is_fork",
+        "lifecycle"
+      ]
+    },
+    "RepositoryCountMetric": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "source": {
+              "$ref": "#/$defs/CountSource"
+            },
+            "status": {
+              "type": "string",
+              "const": "available"
+            },
+            "unit": {
+              "$ref": "#/$defs/CountUnit"
+            },
+            "value": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "value",
+            "source",
+            "unit"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/CompletenessReason"
+            },
+            "source": {
+              "$ref": "#/$defs/CountSource"
+            },
+            "status": {
+              "type": "string",
+              "const": "partial"
+            },
+            "unit": {
+              "$ref": "#/$defs/CountUnit"
+            },
+            "value": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "value",
+            "source",
+            "unit",
+            "reason"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "$ref": "#/$defs/UnavailableReason"
+            },
+            "status": {
+              "type": "string",
+              "const": "unavailable"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "reason"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "disabled"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ]
+        }
+      ]
+    },
+    "RepositoryId": {
+      "description": "An opaque fixture identifier, not evidence of a live repository's visibility.",
+      "type": "string",
+      "pattern": "^fixture:[A-Za-z0-9._-]{1,100}$"
+    },
+    "SnapshotProvider": {
+      "type": "string",
+      "enum": [
+        "fixture"
+      ]
+    },
+    "UnavailableReason": {
+      "type": "string",
+      "enum": [
+        "not_collected"
+      ]
+    },
+    "UtcTimestamp": {
+      "description": "An RFC 3339 timestamp with canonical UTC `Z` spelling on the wire.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "WarningCode": {
+      "type": "string",
+      "enum": [
+        "missing_data"
+      ]
+    }
+  }
+}

@@ -1,0 +1,563 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Config",
+  "type": "object",
+  "properties": {
+    "metrics": {
+      "$ref": "#/$defs/MetricsConfig"
+    },
+    "modules": {
+      "$ref": "#/$defs/Modules"
+    },
+    "organizations": {
+      "$ref": "#/$defs/Organizations"
+    },
+    "output": {
+      "$ref": "#/$defs/Output"
+    },
+    "privacy": {
+      "$ref": "#/$defs/Privacy"
+    },
+    "profile": {
+      "$ref": "#/$defs/Profile"
+    },
+    "projects": {
+      "$ref": "#/$defs/Projects"
+    },
+    "provider": {
+      "$ref": "#/$defs/Provider"
+    },
+    "research": {
+      "$ref": "#/$defs/Research"
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "technology": {
+      "$ref": "#/$defs/Technology"
+    },
+    "theme": {
+      "$ref": "#/$defs/Theme"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile"
+  ],
+  "$defs": {
+    "FeaturedProject": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/ProjectLifecycle",
+          "default": "unspecified"
+        },
+        "order": {
+          "type": "integer",
+          "format": "int32",
+          "default": 0
+        },
+        "repo": {
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectRole"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "repo"
+      ]
+    },
+    "MetricsConfig": {
+      "type": "object",
+      "properties": {
+        "include_contribution_calendar": {
+          "type": "boolean",
+          "default": false
+        },
+        "include_language_bytes": {
+          "type": "boolean",
+          "default": true
+        },
+        "include_project_counts": {
+          "type": "boolean",
+          "default": true
+        },
+        "include_releases": {
+          "type": "boolean",
+          "default": false
+        },
+        "window_days": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 365,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "Module": {
+      "type": "string",
+      "enum": [
+        "identity",
+        "projects",
+        "organizations",
+        "technology",
+        "telemetry",
+        "contributions",
+        "constellation",
+        "timeline",
+        "research"
+      ]
+    },
+    "Modules": {
+      "type": "object",
+      "properties": {
+        "constellation": {
+          "type": "boolean",
+          "default": false
+        },
+        "contributions": {
+          "type": "boolean",
+          "default": false
+        },
+        "identity": {
+          "type": "boolean",
+          "default": true
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Module"
+          }
+        },
+        "organizations": {
+          "type": "boolean",
+          "default": true
+        },
+        "projects": {
+          "type": "boolean",
+          "default": true
+        },
+        "research": {
+          "type": "boolean",
+          "default": false
+        },
+        "technology": {
+          "type": "boolean",
+          "default": true
+        },
+        "telemetry": {
+          "type": "boolean",
+          "default": true
+        },
+        "timeline": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "Organizations": {
+      "type": "object",
+      "properties": {
+        "fetch_metadata": {
+          "type": "boolean",
+          "default": true
+        },
+        "include": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Output": {
+      "type": "object",
+      "properties": {
+        "json": {
+          "type": "boolean",
+          "default": true
+        },
+        "managed_assets": {
+          "type": "string",
+          "default": "assets/devsignal"
+        },
+        "profile_template": {
+          "type": "string",
+          "default": "profile/README.template.md"
+        },
+        "readme": {
+          "type": "boolean",
+          "default": true
+        },
+        "svg": {
+          "type": "boolean",
+          "default": true
+        },
+        "website": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "Privacy": {
+      "type": "object",
+      "properties": {
+        "allow_custom_theme_paths": {
+          "type": "boolean",
+          "default": false
+        },
+        "include_contact_email": {
+          "type": "boolean",
+          "default": false
+        },
+        "include_public_snapshot": {
+          "type": "boolean",
+          "default": false
+        },
+        "mode": {
+          "$ref": "#/$defs/PrivacyMode",
+          "default": "strict_public"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PrivacyMode": {
+      "type": "string",
+      "enum": [
+        "strict_public",
+        "public_profile_aggregate"
+      ]
+    },
+    "Profile": {
+      "type": "object",
+      "properties": {
+        "bio": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "display_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "headline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProfileLink"
+          }
+        },
+        "locale": {
+          "type": "string",
+          "default": "en"
+        },
+        "philosophy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "username"
+      ]
+    },
+    "ProfileLink": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "url"
+      ]
+    },
+    "ProjectLifecycle": {
+      "type": "string",
+      "enum": [
+        "active",
+        "maintained",
+        "experiment",
+        "archived",
+        "unspecified"
+      ]
+    },
+    "ProjectRole": {
+      "type": "string",
+      "enum": [
+        "maintainer",
+        "contributor",
+        "founder",
+        "collaborator",
+        "other"
+      ]
+    },
+    "ProjectSelection": {
+      "type": "string",
+      "enum": [
+        "explicit",
+        "discover"
+      ]
+    },
+    "Projects": {
+      "type": "object",
+      "properties": {
+        "exclude": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclude_archived": {
+          "type": "boolean",
+          "default": true
+        },
+        "exclude_forks": {
+          "type": "boolean",
+          "default": true
+        },
+        "exclude_profile_repository": {
+          "type": "boolean",
+          "default": true
+        },
+        "featured": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FeaturedProject"
+          }
+        },
+        "include": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "max_displayed": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 8,
+          "minimum": 0
+        },
+        "max_selected": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 20,
+          "minimum": 0
+        },
+        "selection": {
+          "$ref": "#/$defs/ProjectSelection",
+          "default": "explicit"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Provider": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ProviderKind"
+        },
+        "max_pages_per_listing": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 10,
+          "minimum": 0
+        },
+        "max_requests_per_run": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 160,
+          "minimum": 0
+        },
+        "max_retries": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 3,
+          "minimum": 0
+        },
+        "max_total_retry_seconds": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 120,
+          "minimum": 0
+        },
+        "request_timeout_seconds": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 20,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "ProviderKind": {
+      "type": "string",
+      "enum": [
+        "github"
+      ]
+    },
+    "Research": {
+      "type": "object",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResearchEntry"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ResearchEntry": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/ResearchStatus"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "summary",
+        "status"
+      ]
+    },
+    "ResearchStatus": {
+      "type": "string",
+      "enum": [
+        "exploring",
+        "building",
+        "published",
+        "paused"
+      ]
+    },
+    "Technology": {
+      "type": "object",
+      "properties": {
+        "curated": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "include_other": {
+          "type": "boolean",
+          "default": true
+        },
+        "max_languages": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 8,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "Theme": {
+      "type": "object",
+      "properties": {
+        "accent": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "name": {
+          "$ref": "#/$defs/ThemeName"
+        },
+        "reduced_motion": {
+          "type": "boolean",
+          "default": true
+        },
+        "variant": {
+          "$ref": "#/$defs/ThemeVariant"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ThemeName": {
+      "type": "string",
+      "enum": [
+        "command-centre"
+      ]
+    },
+    "ThemeVariant": {
+      "type": "string",
+      "enum": [
+        "both",
+        "light",
+        "dark"
+      ]
+    }
+  }
+}

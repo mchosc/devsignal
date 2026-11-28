@@ -1,0 +1,21 @@
+schema_version = 1
+
+[profile]
+username = "example"
+
+[projects]
+selection = "explicit"
+include = []
+
+[privacy]
+mode = "strict_public"
+
+[metrics]
+include_contribution_calendar = false
+
+[theme]
+name = "command-centre"
+
+[output]
+profile_template = "profile/README.template.md"
+managed_assets = "assets/devsignal"
